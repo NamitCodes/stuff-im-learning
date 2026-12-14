@@ -4,7 +4,7 @@ plugins: [jekyll-relative-links]
 relative_links:
   enabled: true
   collections: false
-exclude: [sources, _tools, _templates, _shared, AGENTS.md, CLAUDE.md, CONTEXT.md, README.md, .claude]
+exclude: [sources, _tools, _templates, _shared, AGENTS.md, CLAUDE.md, CONTEXT.md, subjects/software-testing/CONTEXT.md, README.md, .claude]
 header_pages:
   - subjects/software-testing/index.md
   - subjects/deep-learning/index.md

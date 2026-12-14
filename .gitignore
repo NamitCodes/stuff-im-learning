@@ -1,2 +1,3 @@
 sources/**/*.pdf
 .claude/
+sources/**/*.excalidraw

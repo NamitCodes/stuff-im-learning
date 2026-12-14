@@ -32,7 +32,17 @@ Papers added so far: none as original papers. The patterns below come from a thi
 | Test requirement vs test case | A requirement is abstract. A case has concrete inputs and expected outputs. | [Week 1](week-01.md) |
 | Test types by scenario | Regression after a change, usability for UI ease, performance for speed | [Week 1](week-01.md) |
 
-Later-week topics that dominate the rest of Quiz 1 (from that same guide): CFG path counting, prime paths, edge-pair coverage, cyclomatic complexity, data-flow du-pairs, FSM languages, detour vs sidetrip.
+### Week 2 questions that recur in Quiz 1
+| Question type | What is asked | Where in notes |
+|---|---|---|
+| Detour vs sidetrip | Which sub-path of a test path is a detour but not a sidetrip, for a given prime path | [Week 2, 2.1.9](week-02.md#219-tours-sidetrips-and-detours) |
+| Prime path count | Number of prime paths in a given graph or CFG | [Week 2, 2.4.1](week-02.md#241-computing-prime-paths-the-enumeration-algorithm) |
+| PPC test set | Which set of test paths satisfies prime path coverage | [Week 2, 2.4](week-02.md#24-algorithms-for-structural-graph-coverage) |
+| Minimum test paths | Fewest test paths for NC / EC / EPC | [Week 2, 2.4.5](week-02.md#245-worked-example-a-loop-cfg) |
+| Subsumption | Which "X subsumes Y" statements are true | [Week 2, 2.3.9](week-02.md#239-subsumption-hierarchy) |
+| Data flow counts | Number of defs, uses, du-pairs, du-paths for a variable | [Week 2, 2.5](week-02.md#25-data-flow-coverage-criteria) |
+
+Later-week topics that dominate the rest of Quiz 1 (from that same guide): CFG construction, cyclomatic complexity, FSM languages, integration (stubs, drivers, big-bang).
 
 ## Weeks and concepts asked most
 *Filled in once the real papers are added.*

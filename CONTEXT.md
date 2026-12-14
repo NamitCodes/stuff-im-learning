@@ -11,10 +11,11 @@ Do NOT load: other subjects' sources, other weeks, `.claude/`.
 
 ## Process
 1. If the week folder is empty, stop and say so.
-2. Copy the template to `subjects/<subject>/week-NN.md`; set `status: draft`.
-3. Fill every section from the sources only. Anything not in the sources is marked `(outside sources)`.
-4. End with 5-8 self-check questions with answers hidden under `<details>`.
-5. After assignments or PYQs arrive, add them to `subjects/<subject>/pyq.md` and tag each with its week.
+2. If `subjects/<subject>/CONTEXT.md` exists, read it: its rules replace the template and section order below.
+3. Copy the template to `subjects/<subject>/week-NN.md`; set `status: draft`.
+4. Fill every section from the sources only. Anything not in the sources is marked `(outside sources)`.
+5. End with 5-8 self-check questions with answers hidden under `<details>`.
+6. After assignments or PYQs arrive, add them to `subjects/<subject>/pyq.md` and tag each with its week.
 
 ## Outputs
 - `subjects/<subject>/week-NN.md`
