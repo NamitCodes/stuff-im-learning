@@ -40,9 +40,8 @@ Papers added so far: none as original papers. The patterns below come from a thi
 | PPC test set | Which set of test paths satisfies prime path coverage | [Week 2, 2.4](week-02.md#24-algorithms-for-structural-graph-coverage) |
 | Minimum test paths | Fewest test paths for NC / EC / EPC | [Week 2, 2.4.5](week-02.md#245-worked-example-a-loop-cfg) |
 | Subsumption | Which "X subsumes Y" statements are true | [Week 2, 2.3.9](week-02.md#239-subsumption-hierarchy) |
-| Data flow counts | Number of defs, uses, du-pairs, du-paths for a variable | [Week 2, 2.5](week-02.md#25-data-flow-coverage-criteria) |
 
-Later-week topics that dominate the rest of Quiz 1 (from that same guide): CFG construction, cyclomatic complexity, FSM languages, integration (stubs, drivers, big-bang).
+Later-week topics that dominate the rest of Quiz 1 (from that same guide): data-flow counts (defs, uses, du-pairs, du-paths), CFG construction, cyclomatic complexity, FSM languages, integration (stubs, drivers, big-bang).
 
 ## Weeks and concepts asked most
 *Filled in once the real papers are added.*
