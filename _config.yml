@@ -5,3 +5,8 @@ relative_links:
   enabled: true
   collections: false
 exclude: [sources, _tools, _templates, _shared, AGENTS.md, CLAUDE.md, CONTEXT.md, README.md, .claude]
+header_pages:
+  - subjects/software-testing/index.md
+  - subjects/deep-learning/index.md
+  - subjects/ai-smps/index.md
+  - subjects/strategies-professional-growth/index.md

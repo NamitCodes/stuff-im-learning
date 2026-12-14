@@ -19,6 +19,7 @@ The End Term section comes first because it decides what to prioritise.
 Papers added so far: none as original papers. The patterns below come from a third-party study guide that summarised seven Quiz 1 papers (Feb 2024 to Jan/Mar 2026). They are unverified, so replace them with the real papers when you have them.
 
 ### Week 1 questions that recurred in almost every Quiz 1
+
 | Question type | What is asked | Where in notes |
 |---|---|---|
 | Testing maturity level | Match a described organisation to Level 0-4 | [Week 1](week-01.md) |

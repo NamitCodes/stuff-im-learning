@@ -1,0 +1,7 @@
+---
+---
+@import "minima";
+
+/* Wide tables scroll sideways instead of breaking the page on phones. */
+table { display: block; overflow-x: auto; }
+th, td { vertical-align: top; }

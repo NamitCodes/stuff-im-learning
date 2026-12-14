@@ -177,6 +177,7 @@ public void testForSoloNullElement() { list.add(null); Min.min(list); }
 > Slides mix JUnit 4 (`@Before`, `@Test(expected=...)`, `org.junit.Assert`) and JUnit 5 (`@BeforeEach`, `org.junit.jupiter.api`). The assignment uses JUnit 4 and `setUp()`.
 
 ## 5. Assignment: worked answers
+
 | Q | Answer | Why |
 |---|---|---|
 | 1 | Performance testing | Speed and response time under load |
