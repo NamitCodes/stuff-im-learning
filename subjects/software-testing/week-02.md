@@ -185,7 +185,7 @@ In the diagrams on this page, an initial node is **amber** and a final node has 
 | Best for | dense graphs ($$E$$ close to $$V^2$$) | sparse graphs ($$E$$ much less than $$V^2$$) |
 
 From the slides:
-- **Adjacency list**: an array `Adj` of $$|V|$$ lists. `Adj[u]` holds every $$v$$ with an edge $$(u, v)$$. The lists' lengths add up to $$|E|$$ for a directed graph and **$$2|E|$$ for an undirected graph** (each edge is stored at both ends). Memory is $$\Theta(V + E)$$ either way.
+- **Adjacency list**: an array `Adj` of $$\lvert V \rvert$$ lists. `Adj[u]` holds every $$v$$ with an edge $$(u, v)$$. The lists' lengths add up to $$\lvert E \rvert$$ for a directed graph and **$$2\lvert E \rvert$$ for an undirected graph** (each edge is stored at both ends). Memory is $$\Theta(V + E)$$ either way.
 - **Adjacency matrix**: $$a_{ij} = 1$$ if $$(i, j) \in E$$, else 0. Memory is $$\Theta(V^2)$$. The matrix of an undirected graph is **its own transpose** (it's symmetric).
 - Both work for directed and undirected graphs.
 - In testing, traversal algorithms on these graphs are used to **generate test paths** for the coverage criteria.
@@ -256,7 +256,7 @@ DFS explores edges out of the **most recently discovered** vertex that still has
 - **White** before it is discovered.
 - **Gray** from discovery (`v.d`) until it's finished. It is still on the stack.
 - **Black** once its adjacency list has been fully examined (`v.f`).
-- For every vertex, $$v.d < v.f$$, and both are integers between 1 and $$2|V|$$ (each vertex uses two ticks of the clock).
+- For every vertex, $$v.d < v.f$$, and both are integers between 1 and $$2\lvert V \rvert$$ (each vertex uses two ticks of the clock).
 
 ```
 DFS(G)
@@ -281,7 +281,7 @@ DFS-VISIT(G, u)
 10  u.f = time
 ```
 
-**Running time**: the loops in DFS take $$\Theta(V)$$. DFS-VISIT is called exactly once per vertex, and its loop runs $$|Adj[v]|$$ times, which adds up to $$\Theta(E)$$. Total: $$\Theta(V + E)$$. DFS is the backbone of topological sort, cycle detection and strongly connected components.
+**Running time**: the loops in DFS take $$\Theta(V)$$. DFS-VISIT is called exactly once per vertex, and its loop runs $$\lvert Adj[v] \rvert$$ times, which adds up to $$\Theta(E)$$. Total: $$\Theta(V + E)$$. DFS is the backbone of topological sort, cycle detection and strongly connected components.
 
 > Both BFS and DFS run in $$\Theta(V + E)$$ with adjacency lists. With an adjacency matrix it becomes $$\Theta(V^2)$$.
 {: .exam-tip}
@@ -734,7 +734,7 @@ Prime paths are maximal simple paths, and listing them as a TR takes some work. 
 1. List all simple paths **in order of increasing length**, starting with every single node (length 0).
 2. To get the paths of length $$k+1$$, take each path of length $$k$$ that isn't marked, and extend it with every node reachable from its last node, **unless that node is already in the path and is not the first node**.
 3. Mark a path **`!`** if it can't be extended (it reached a node with no way on, such as a final node with no outgoing edges, or every next node would repeat). Mark it **`*`** if it's a **simple cycle** (back at its first node). Marked paths aren't extended.
-4. Repeat until paths of length $$|V| - 1$$. This always ends, because a simple path can't be longer than that.
+4. Repeat until paths of length $$\lvert V \rvert - 1$$. This always ends, because a simple path can't be longer than that.
 5. The **prime paths** are the marked paths that are not a sub-path of another path on the list.
 
 <script type="application/json" class="graph-demo">
@@ -802,7 +802,7 @@ Then, for each test path, work out **what input** drives the program along it. T
 
 ### 2.4.4 Determining coverage
 
-$$\text{coverage}(T, C) = \dfrac{\text{number of requirements in } TR(C) \text{ toured by some path in } T}{|TR(C)|}$$
+$$\text{coverage}(T, C) = \dfrac{\text{number of requirements in } TR(C) \text{ toured by some path in } T}{\lvert TR(C) \rvert}$$
 
 > A common PYQ: "Given these test paths, what node / edge / edge-pair coverage do they achieve?" List the TRs, tick the ones toured, and divide.
 {: .exam-tip}
@@ -937,7 +937,7 @@ Control-flow coverage asks *which statements and branches ran*. But many bugs ar
 > - **SCC algorithm**: DFS(G) for finish times, reverse the edges, DFS(G<sup>T</sup>) in decreasing f. Each tree is one SCC.
 > - **Simple path**: no repeats except first = last. **Prime path**: a simple path that can't be extended.
 > - **Subsumption (slides)**: CPC → PPC → EC → NC, EPC → EC, PPC → CRTC → SRTC. **PPC does not subsume EPC** (self-loops). Data flow: PPC → ADUP → AU → AD.
-> - **Prime path algorithm**: list simple paths by length, ! for can't-extend, * for cycles, stop at length |V| - 1, keep the maximal ones.
+> - **Prime path algorithm**: list simple paths by length, ! for can't-extend, * for cycles, stop at length $$\lvert V \rvert - 1$$, keep the maximal ones.
 > - **DFS theorems**: parenthesis (intervals nest or are disjoint), white path (descendant iff reachable by white vertices at discovery), undirected DFS has only tree and back edges.
 {: .remember}
 
