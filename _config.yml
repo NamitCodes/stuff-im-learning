@@ -1,0 +1,7 @@
+title: Exam Notes
+theme: minima
+plugins: [jekyll-relative-links]
+relative_links:
+  enabled: true
+  collections: false
+exclude: [sources, _tools, _templates, _shared, AGENTS.md, CLAUDE.md, CONTEXT.md, README.md, .claude]
