@@ -6,6 +6,7 @@
 //   title    text shown above the diagram
 //   nodes    {"id": [x, y], ...}
 //   edges    [["a", "b"], ["a", "b", bend], ...]  bend curves the edge (pixels)
+//            ["a", "a", angle] is a self-loop drawn on that side (degrees, -90 = above)
 //   initial  ["id"]   drawn amber
 //   final    ["id"]   drawn with a double ring
 //   box      true to draw nodes as wide boxes (for labels like "CPC")
@@ -52,6 +53,12 @@
       W = Math.max(W, cfg.nodes[id][0] + PAD);
       H = Math.max(H, cfg.nodes[id][1] + PAD);
     });
+    cfg.edges.forEach(function (e) {   // make room for self-loops
+      if (e[0] !== e[1]) return;
+      var p = cfg.nodes[e[0]], t = (e[2] !== undefined ? e[2] : -90) * Math.PI / 180;
+      W = Math.max(W, p[0] + Math.cos(t) * R * 3.4 + 12);
+      H = Math.max(H, p[1] + Math.sin(t) * R * 3.4 + 12);
+    });
 
     var fig = document.createElement("figure");
     fig.className = "graph-demo";
@@ -85,25 +92,35 @@
     var gBase = el("g", {}, svg), gAlt = el("g", {}, svg), gHi = el("g", {}, svg), gN = el("g", {}, svg);
     var edges = {};
     cfg.edges.forEach(function (e) {
-      var a = e[0], b = e[1], A = cfg.nodes[a], B = cfg.nodes[b];
-      var off = e[2] !== undefined ? e[2] : (edgeSet[key(b, a)] ? 16 : 0);
-      var dx = B[0] - A[0], dy = B[1] - A[1], len = Math.hypot(dx, dy);
-      var cx = (A[0] + B[0]) / 2 - dy / len * off, cy = (A[1] + B[1]) / 2 + dx / len * off;
-      function from(P, extra) {
-        var vx = cx - P[0], vy = cy - P[1], l = Math.hypot(vx, vy), r = clip(vx, vy) + extra;
-        return [P[0] + vx / l * r, P[1] + vy / l * r];
+      var a = e[0], b = e[1], A = cfg.nodes[a], B = cfg.nodes[b], d, lx, ly;
+      if (a === b) {
+        // Self-loop: a small loop on the side given by e[2], in degrees (default -90 = above).
+        var ang = (e[2] !== undefined ? e[2] : -90) * Math.PI / 180, spread = 0.55;
+        function at(t, r) { return [A[0] + Math.cos(t) * r, A[1] + Math.sin(t) * r]; }
+        var s0 = at(ang - spread, R), f0 = at(ang + spread, R + 2);
+        var c1 = at(ang - spread * 1.3, R * 3.1), c2 = at(ang + spread * 1.3, R * 3.1);
+        d = "M" + s0[0] + "," + s0[1] + " C" + c1[0] + "," + c1[1] + " " + c2[0] + "," + c2[1] + " " + f0[0] + "," + f0[1];
+        var far = at(ang, R * 3.1);
+        lx = far[0]; ly = far[1] + 4;
+      } else {
+        var off = e[2] !== undefined ? e[2] : (edgeSet[key(b, a)] ? 16 : 0);
+        var dx = B[0] - A[0], dy = B[1] - A[1], len = Math.hypot(dx, dy);
+        var cx = (A[0] + B[0]) / 2 - dy / len * off, cy = (A[1] + B[1]) / 2 + dx / len * off;
+        var from = function (P, extra) {
+          var vx = cx - P[0], vy = cy - P[1], l = Math.hypot(vx, vy), r = clip(vx, vy) + extra;
+          return [P[0] + vx / l * r, P[1] + vy / l * r];
+        };
+        var s = from(A, 0), f = from(B, 2);
+        d = "M" + s[0] + "," + s[1] + " Q" + cx + "," + cy + " " + f[0] + "," + f[1];
+        // Put the edge's tag letter beside the edge, not on top of it.
+        var qx = (A[0] + 2 * cx + B[0]) / 4, qy = (A[1] + 2 * cy + B[1]) / 4, side = off < 0 ? -1 : 1;
+        lx = qx - dy / len * 11 * side; ly = qy + dx / len * 11 * side + 4;
       }
-      var s = from(A, 0), f = from(B, 2);
-      var d = "M" + s[0] + "," + s[1] + " Q" + cx + "," + cy + " " + f[0] + "," + f[1];
-      el("path", { d: d, "class": "gd-edge", "marker-end": "url(#gd" + idx + "-base)" }, gBase);
+      var base = el("path", { d: d, "class": "gd-edge", "marker-end": "url(#gd" + idx + "-base)" }, gBase);
       var alt = el("path", { d: d, "class": "gd-alt", "marker-end": "url(#gd" + idx + "-alt)" }, gAlt);
-      var hi = el("path", { d: d, "class": "gd-hi", "marker-end": "url(#gd" + idx + "-path)" }, gHi);
-      // Put the edge's tag letter beside the edge, not on top of it.
-      var qx = (A[0] + 2 * cx + B[0]) / 4, qy = (A[1] + 2 * cy + B[1]) / 4;
-      var side = off < 0 ? -1 : 1;
-      var tl = el("text", { x: qx - dy / len * 11 * side, y: qy + dx / len * 11 * side + 4,
-        "text-anchor": "middle", "class": "gd-tag-label" }, gHi);
-      edges[key(a, b)] = { alt: alt, hi: hi, base: gBase.lastChild, tag: tl };
+      var hi = el("path", { d: d, "class": "gd-hi" }, gHi);
+      var tl = el("text", { x: lx, y: ly, "text-anchor": "middle", "class": "gd-tag-label" }, gHi);
+      edges[key(a, b)] = { alt: alt, hi: hi, base: base, tag: tl };
     });
 
     var nodes = {};
@@ -159,7 +176,8 @@
       fig.appendChild(lg);
     }
 
-    var i = 0;
+    var i = 0, timers = [];
+    var arrow = "url(#gd" + idx + "-path)";
     // Draw an edge from its start to its end, after `delay` milliseconds.
     function draw(path, delay) {
       var len = path.getTotalLength();
@@ -167,15 +185,20 @@
       path.style.strokeDasharray = len;
       path.style.strokeDashoffset = reduce ? 0 : len;
       path.classList.add("on");
-      if (reduce) return;
+      if (reduce) { path.setAttribute("marker-end", arrow); return; }
+      // Show the arrowhead only once the line has reached it.
+      timers.push(setTimeout(function () { path.setAttribute("marker-end", arrow); }, delay + STEP_MS));
       path.getBoundingClientRect();
       path.style.transition = "stroke-dashoffset " + (STEP_MS / 1000) + "s ease " + (delay / 1000) + "s";
       path.style.strokeDashoffset = 0;
     }
     function render() {
       var st = cfg.steps[i];
+      timers.forEach(clearTimeout);
+      timers = [];
       Object.keys(edges).forEach(function (k) {
         edges[k].hi.classList.remove("on");
+        edges[k].hi.removeAttribute("marker-end");
         edges[k].alt.classList.remove("on");
         edges[k].base.setAttribute("class", "gd-edge");
         edges[k].tag.textContent = "";

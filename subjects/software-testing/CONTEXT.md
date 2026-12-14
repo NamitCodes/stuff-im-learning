@@ -14,7 +14,7 @@ Week 1 was written before this rule and stays as it is.
 2. **Everything in the user's notes appears in the note, without exception.** Their own written points go in a `{: .my-notes}` box or in the body; their screenshots are rewritten as text (never published as images: the repo is public).
 3. Beyond their notes, add whatever else is important for the exam (the user asked for this). This replaces the root rule of marking content as `(outside sources)`.
 4. Topics the user marked with `??` get the fullest explanation and a step-through diagram.
-5. Use the ebook's box types as callouts: `.definition`, `.intuition`, `.remember`, `.exam-tip`, `.quiz-trap`, `.memory-trick`, `.worked`. Use `.check` where the ebook disagrees with the textbook definition or gets an answer wrong, and give the correct version.
+5. Use the ebook's box types as callouts: `.definition`, `.intuition`, `.remember`, `.exam-tip`, `.quiz-trap`, `.memory-trick`, `.worked`. Use `.check` (shown as "Ebook vs slides") where the ebook disagrees with the slides or gets an answer wrong, and give the correct version.
 6. Where the slides and the ebook disagree, the slides win.
 7. End each week with, in order: Quick revision, Most important quiz points, How it is asked (PYQ patterns), Self-check.
 8. Step-through diagrams use `assets/js/graph-demo.js` (config format at the top of that file).

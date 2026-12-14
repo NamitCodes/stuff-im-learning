@@ -27,7 +27,7 @@ blockquote.quiz-trap    { background: #fdeeee; border-color: #e03131; &::before 
 blockquote.memory-trick { background: #f5effc; border-color: #8250df; &::before { content: "Memory trick"; color: #6f42c1; } }
 blockquote.worked       { background: #f6f8fa; border-color: #868e96; &::before { content: "Worked example"; color: #495057; } }
 blockquote.my-notes     { background: #fffbe6; border-color: #fab005; &::before { content: "From my notes"; color: #a07800; } }
-blockquote.check        { background: #fff4e6; border-color: #fd7e14; &::before { content: "Ebook vs textbook"; color: #d9480f; } }
+blockquote.check        { background: #fff4e6; border-color: #fd7e14; &::before { content: "Ebook vs slides"; color: #d9480f; } }
 
 /* ---------- Step-through graph diagrams (assets/js/graph-demo.js) ---------- */
 .graph-demo { margin: 1.4em 0; padding: 12px 14px; border: 1px solid #dde3ea; border-radius: 8px; background: #fbfcfe; }
